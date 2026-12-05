@@ -101,6 +101,7 @@ static void *pipeThread(void *) {
         for(;;) {
             int readBytes = read(inPipeReadFD, commandBuffer + cursor, MAX_COMMAND_SIZE - cursor);
             if(readBytes < 1) {
+                close(inPipeReadFD);
                 goto mainLoop;
             }
             for(int subcursor = 0; subcursor < readBytes; subcursor++) {
@@ -108,6 +109,7 @@ static void *pipeThread(void *) {
                     // Send command.
                     commandBuffer[cursor + subcursor] = 0;
                     executeCommand(commandBuffer);
+                    close(inPipeReadFD);
                     goto mainLoop;
                 }
             }
