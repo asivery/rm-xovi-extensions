@@ -140,3 +140,7 @@ the script by [@hasechris](https://github.com/hasechris):
   marker is undocked
 - [random-suspend-screen](random-suspend-screen) - Lets you randomize your rM
   tablet's suspend screens
+
+## Happy Hacking!
+
+P.S. Agent PRs will get rejected, and AI-written code in general is not welcome. If you see a problem, please write an issue instead of submitting an AI-written solution as a pull request.
