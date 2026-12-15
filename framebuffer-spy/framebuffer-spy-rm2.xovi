@@ -8,7 +8,7 @@ with
     xovi-message-broker$version = 1
 end
 
-import?     _ZN6QImageC1EPhiiiNS_6FormatEPFvPvES2_
+import?     _ZN6QImageC1EPhiiiNS_6FormatEPFvPvES2_:void*:void*:int:int:int:int:void*:void*>void
 override    _ZN6QImageC1EPhiiiNS_6FormatEPFvPvES2_
 with
     $argsize = 8

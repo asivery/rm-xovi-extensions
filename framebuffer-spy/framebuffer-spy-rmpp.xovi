@@ -7,6 +7,6 @@ with
     xovi-message-broker$simpleSignal = "framebuffer-spy$getConfigString"
     xovi-message-broker$version = 1
 end
-import?     _ZN6QImageC1EPhiixNS_6FormatEPFvPvES2_
+import?     _ZN6QImageC1EPhiixNS_6FormatEPFvPvES2_:void*:void*:int:int:long:int:void*:void*>void
 override    _ZN6QImageC1EPhiixNS_6FormatEPFvPvES2_
 

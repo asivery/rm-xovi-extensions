@@ -101,7 +101,7 @@ void nameOfChild(struct ResourceRoot *root, int node, int *size, char *buffer, i
 void testWriteToFile(const char *fname, struct ResourceRoot *root) {
     LOG("Writing to file %s\n", fname);
     int actualDataOffset = 4 + 16 + 4;
-    int fd = open(fname, O_RDWR | O_CREAT);
+    int fd = open(fname, O_RDWR | O_CREAT, 0644);
     write(fd, "qres", 4);
     write(fd, "\x00\x00\x00\x03", 4);
     uint8_t itable[4];

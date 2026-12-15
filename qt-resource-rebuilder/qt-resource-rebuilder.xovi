@@ -1,9 +1,9 @@
 version 0.3.0
 
 override _Z21qRegisterResourceDataiPKhS0_S0_
-import? _Z21qRegisterResourceDataiPKhS0_S0_
-import? ZSTD_decompress
-import ZSTD_getFrameContentSize
+import? _Z21qRegisterResourceDataiPKhS0_S0_:int:uint8_t*:uint8_t*:uint8_t*>bool
+import? ZSTD_decompress:void*:size_t:void*:size_t>size_t
+import ZSTD_getFrameContentSize:void*:size_t>uint64_t
 resource hashtabRules:rules.qrl
 
 ; Reach within qmldiff, and export
@@ -11,4 +11,4 @@ export qmldiff_add_external_diff
 export qmldiff_disable_slots_while_processing
 export qmldiff_enable_slots_while_processing
 
-import fopen
+import fopen:char*:char*>FILE*
