@@ -1,6 +1,6 @@
 objects = main.o xovi.o
 
-CC += -D_GNU_SOURCE -fPIC
+CC += -D_GNU_SOURCE -fPIC -std=c11
 VPATH = src:../framebuffer-spy/src
 name = framebuffer-spy
 ifeq ($(OECORE_TARGET_ARCH), aarch64)
