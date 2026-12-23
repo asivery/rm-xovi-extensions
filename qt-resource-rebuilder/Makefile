@@ -1,7 +1,7 @@
 objects = main.o hash.o indexfile.o systemversion.o rccload.o xovi.o libqmldiff.a
 
 CXX += -I ${SDKTARGETSYSROOT}/usr/include/QtCore/ -fPIC
-CC += -D_GNU_SOURCE -fPIC
+CC += -D_GNU_SOURCE -fPIC -std=c99
 VPATH = src
 name = qt-resource-rebuilder
 ifeq ($(OECORE_TARGET_ARCH), aarch64)

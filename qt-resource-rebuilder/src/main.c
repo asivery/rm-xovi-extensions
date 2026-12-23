@@ -98,26 +98,6 @@ void nameOfChild(struct ResourceRoot *root, int node, int *size, char *buffer, i
     buffer[name_length] = 0;
 }
 
-void testWriteToFile(const char *fname, struct ResourceRoot *root) {
-    LOG("Writing to file %s\n", fname);
-    int actualDataOffset = 4 + 16 + 4;
-    int fd = open(fname, O_RDWR | O_CREAT);
-    write(fd, "qres", 4);
-    write(fd, "\x00\x00\x00\x03", 4);
-    uint8_t itable[4];
-    writeUint32(itable, 0, actualDataOffset + root->dataSize + root->nameSize); // Offset to tree
-    write(fd, itable, 4);
-    writeUint32(itable, 0, actualDataOffset); // Offset to tree
-    write(fd, itable, 4);
-    writeUint32(itable, 0, actualDataOffset + root->dataSize); // Offset to tree
-    write(fd, itable, 4);
-    write(fd, "\x00\x00\x00\x05", 4); // actual flags
-    write(fd, root->data, root->dataSize);
-    write(fd, root->name, root->nameSize);
-    write(fd, root->tree, root->treeSize);
-    close(fd);
-}
-
 void statArchive(struct ResourceRoot *root, int node) {
     int offset = findOffset(node);
     int thisMaxLength = offset + TREE_ENTRY_SIZE;

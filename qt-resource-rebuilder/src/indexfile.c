@@ -16,7 +16,7 @@
     size_t len1 = strlen(str1);                                             \
     size_t len2 = strlen(str2);                                             \
     size_t delim_len = 1;                                                   \
-    if (len1 + len2 + delim_len >= (MAX_FILENAME_LENGTH)) {                 \
+    if (len1 + len2 + delim_len + 1 >= (MAX_FILENAME_LENGTH)) {             \
         LOG("[%s]: Error: Concatenated string exceeds max length\n", NAME); \
         result[0] = '\0';                                                   \
     } else {                                                                \

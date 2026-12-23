@@ -11,4 +11,4 @@ export qmldiff_add_external_diff
 export qmldiff_disable_slots_while_processing
 export qmldiff_enable_slots_while_processing
 
-import fopen
+import fopen:char*:char*>FILE*
