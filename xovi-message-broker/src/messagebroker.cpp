@@ -1,5 +1,8 @@
 #include "messagebroker.h"
 #include "XoviMessageBroker.h"
+#include <QCoreApplication>
+#include <QThread>
+#include <algorithm>
 #include <vector>
 #include <cstring>
 
@@ -20,17 +23,21 @@ void messagebroker::removeBroadcastListener(XoviMessageBroker *ref) {
 }
 
 
-extern "C" char *broadcast(const char *signal, const char *value) {
+// Runs on the GUI thread, like the constructors and destructors that add and remove listeners: the list needs no
+// lock. A listener may create or destroy others while it handles the signal (a QML file reloading itself, for
+// instance), so the loop walks a copy and skips whatever is gone by the time its turn comes.
+static char *deliver(const QString &qSignal, const QString &qValue) {
     int i = 0;
     QString returnValue;
-    QString qSignal(signal), qValue(value);
-    for(auto &ref : brokers) {
+    const std::vector<XoviMessageBroker *> listeners = brokers;
+    for(XoviMessageBroker *ref : listeners) {
+        if(std::find(brokers.begin(), brokers.end(), ref) == brokers.end()) continue;
         if(ref->getListeningFor().contains(qSignal)) {
             QVariant rawReturn;
             QMetaObject::invokeMethod(
                 ref,
                 "onSignalReceived",
-                Qt::BlockingQueuedConnection,
+                Qt::DirectConnection,
                 Q_RETURN_ARG(QVariant, rawReturn),
                 Q_ARG(QVariant, qSignal),
                 Q_ARG(QVariant, qValue)
@@ -47,6 +54,19 @@ extern "C" char *broadcast(const char *signal, const char *value) {
         return strdup(data);
     }
     return NULL;
+}
+
+extern "C" char *broadcast(const char *signal, const char *value) {
+    QString qSignal(signal), qValue(value);
+    QCoreApplication *app = QCoreApplication::instance();
+    if(app == nullptr || QThread::currentThread() == app->thread()) {
+        return deliver(qSignal, qValue);
+    }
+    // Called from the pipe thread: the list of listeners belongs to the GUI thread, which other threads must
+    // not read while it changes.
+    char *result = NULL;
+    QMetaObject::invokeMethod(app, [&]() { result = deliver(qSignal, qValue); }, Qt::BlockingQueuedConnection);
+    return result;
 }
 
 extern "C" char *broadcastToNative(const char *signal, const char *value, int *countOfHits) {
